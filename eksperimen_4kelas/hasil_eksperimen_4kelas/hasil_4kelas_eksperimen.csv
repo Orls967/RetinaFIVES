@@ -1,0 +1,11 @@
+fitur,model,akurasi,akurasi_seimbang,recall_N,recall_D,recall_A,recall_G
+A. Fitur tangan,SVM RBF,0.798,0.797,0.945,0.685,0.72,0.84
+A. Fitur tangan,Regresi logistik,0.715,0.715,0.85,0.615,0.63,0.765
+A. Fitur tangan,Random forest,0.806,0.806,0.935,0.67,0.795,0.825
+B. CNN beku,SVM RBF,0.841,0.841,0.93,0.73,0.8,0.905
+B. CNN beku,Regresi logistik,0.846,0.846,0.91,0.755,0.825,0.895
+B. CNN beku,Random forest,0.828,0.828,0.915,0.68,0.815,0.9
+A+B gabungan,SVM RBF,0.846,0.846,0.93,0.745,0.805,0.905
+A+B gabungan,Regresi logistik,0.862,0.862,0.91,0.775,0.84,0.925
+A+B gabungan,Random forest,0.834,0.834,0.925,0.735,0.82,0.855
+C. Fine-tuning,ResNet50 (seluruh jaringan),0.864,0.864,0.875,0.78,0.915,0.885

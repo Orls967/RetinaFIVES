@@ -1,0 +1,8 @@
+numpy
+scipy
+scikit-image
+opencv-python-headless
+scikit-learn
+joblib
+pillow
+ttkbootstrap==2.2.7

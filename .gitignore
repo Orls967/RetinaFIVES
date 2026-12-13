@@ -1,0 +1,23 @@
+# Lingkungan virtual Python (pasang ulang dengan: pip install -r requirements.txt)
+.venv/
+venv/
+eksperimen_4kelas/.venv/
+
+# Cache Python
+__pycache__/
+*.py[cod]
+
+# File sistem macOS
+.DS_Store
+
+# Pengaturan pribadi aplikasi (dibuat ulang otomatis oleh app.py)
+gui_settings.json
+
+# Cache citra eksperimen 4 kelas (2,4 GB; dibuat ulang oleh eksperimen_4kelas.py)
+eksperimen_4kelas/hasil_eksperimen_4kelas/citra_1024.npy
+
+# Log jalannya eksperimen
+*.log
+
+# Hasil "Simpan hasil" dari GUI
+hasil_*.png

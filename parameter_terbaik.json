@@ -1,0 +1,13 @@
+{
+ "sigma_v": [
+  1.5,
+  2.5
+ ],
+ "k_marker": 0.7,
+ "edge_percentile": 95,
+ "min_size": 70,
+ "mask_mode": "edge",
+ "simple": true,
+ "size": 1024,
+ "gt_interp": "area"
+}
