@@ -21,3 +21,6 @@ eksperimen_4kelas/hasil_eksperimen_4kelas/citra_1024.npy
 
 # Hasil "Simpan hasil" dari GUI
 hasil_*.png
+
+# Peluncur lokal macOS
+jalankan_app.command

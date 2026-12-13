@@ -49,8 +49,6 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Setelah `.venv` terpasang, aplikasi juga bisa dibuka dengan klik dua kali `jalankan_app.command`.
-
 ## Cara pakai
 
 1. **Pilih citra fundus** (PNG, JPG, BMP, TIF).
@@ -76,7 +74,6 @@ Tersedia tiga tema (Dark, Light, Burgundy) lewat menu **Tema**; pilihan tersimpa
 | `model_terbaik.joblib` | Model SVM terlatih beserta parameter segmentasi. |
 | `parameter_terbaik.json` | Parameter cadangan bila model tidak tersedia. |
 | `requirements.txt` | Daftar library. |
-| `jalankan_app.command` | Peluncur aplikasi untuk macOS. |
 | `ss/` | Tangkapan layar aplikasi dan hasil pengujian. |
 | `notebooks/` | Notebook Google Colab untuk pengujian dan pelatihan: `01_segmentasi_FIVES` (segmentasi versi awal dan evaluasi), `01b_penyempurnaan_segmentasi_FIVES` (penyetelan dan alur sederhana), `02_fitur_klasifikasi_N_vs_DR` (ekstraksi fitur, SVM vs KNN, dan pembuatan `model_terbaik.joblib`). |
 | `eksperimen_4kelas/` | Percobaan tambahan klasifikasi 4 kelas (Normal, AMD, DR, glaukoma); tidak dipakai oleh aplikasi. |
