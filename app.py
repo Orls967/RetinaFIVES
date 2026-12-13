@@ -396,22 +396,47 @@ class App(tb.Window):
         self.lbl_time.pack(fill='x', side='bottom', pady=(6, 0))
         self._fg_labels.append(self.lbl_time)
 
+        self.legend_status_frame = tk.Frame(self.legend_card)
+        self._canvas_frames.append(self.legend_status_frame)
+        lbl_status_hdr = tk.Label(
+            self.legend_status_frame,
+            text='STATUS',
+            font=(FONT_FAMILY, 8, 'bold'), anchor='w',
+        )
+        lbl_status_hdr.pack(fill='x', pady=(0, 2))
+        self._muted_labels.append(lbl_status_hdr)
+        self.lbl_status_legend = tk.Label(
+            self.legend_status_frame,
+            text='Memuat model...',
+            font=(FONT_FAMILY, 9), anchor='w', justify='left', wraplength=self.PANEL - 16,
+        )
+        self.lbl_status_legend.pack(fill='x')
+        self._fg_labels.append(self.lbl_status_legend)
+
         self.legend_card.grid(row=1, column=1, padx=4, pady=4, sticky='nsew')
+
+        # Kartu STATUS (blok kanan bawah saat tanpa ground truth)
+        self.status_card = self._make_card(self.right_area, 'STATUS', padx=10, pady=8)
+        self.status = tk.Label(
+            self.status_card,
+            text='Memuat model...',
+            font=(FONT_FAMILY, 10), anchor='nw', justify='left', wraplength=self.PANEL - 16,
+        )
+        self.status.pack(fill='both', expand=True)
+        self._fg_labels.append(self.status)
+        self.status_card.grid(row=1, column=2, padx=4, pady=4, sticky='nsew')
 
         # --- Status Bar tipis di bawah
         self.status_sep = tk.Frame(self, height=1)
         self.status_sep.pack(side='bottom', fill='x')
         self.status_bar = tk.Frame(self, padx=12, pady=5)
         self.status_bar.pack(side='bottom', fill='x')
-        self.status = tk.Label(self.status_bar, text='Memuat model...', font=(FONT_FAMILY, 9), anchor='w')
-        self.status.pack(side='left', fill='x', expand=True)
         self.lbl_disclaimer = tk.Label(
             self.status_bar,
             text='Alat bantu penelitian akademik, bukan alat diagnosis medis.',
             font=(FONT_FAMILY, 9), anchor='e',
         )
         self.lbl_disclaimer.pack(side='right')
-        self._fg_labels.append(self.status)
         self._muted_labels.append(self.lbl_disclaimer)
 
     # --- tema
@@ -537,26 +562,35 @@ class App(tb.Window):
         if key:
             self.apply_theme(key, save=True)
 
-    # --- tata letak sel Ground truth vs Legenda
+    # --- status
+    def set_status(self, text):
+        self.status.config(text=text)
+        self.lbl_status_legend.config(text=text)
+
+    # --- tata letak sel Ground truth vs Legenda & Status
     def _set_gt_visible(self, visible):
         if visible:
             self.panel_frames[4].grid(row=1, column=1, padx=4, pady=4, sticky='nsew')
             self.legend_card.grid(row=1, column=2, padx=4, pady=4, sticky='nsew')
+            self.status_card.grid_remove()
             self.lbl_legend_note.config(text=LEGEND_NOTE_WITH_GT)
+            self.legend_status_frame.pack(side='bottom', fill='x', pady=(8, 4), after=self.lbl_time)
         else:
             self.panel_frames[4].grid_remove()
             self.legend_card.grid(row=1, column=1, padx=4, pady=4, sticky='nsew')
+            self.status_card.grid(row=1, column=2, padx=4, pady=4, sticky='nsew')
             self.lbl_legend_note.config(text=LEGEND_NOTE_NO_GT)
+            self.legend_status_frame.pack_forget()
 
     # --- pemuatan model
     def load_model(self):
         try:
             self.bundle = load_bundle()
-            self.status.config(text='Model dimuat. Pilih citra fundus.' if self.bundle['ada_model'] else
-                               'model_terbaik.joblib tidak ditemukan: hanya segmentasi dan fitur yang ditampilkan.')
+            self.set_status('Model dimuat. Pilih citra fundus.' if self.bundle['ada_model'] else
+                            'model_terbaik.joblib tidak ditemukan: hanya segmentasi dan fitur yang ditampilkan.')
         except Exception as e:
             messagebox.showerror('Gagal memuat model', str(e))
-            self.status.config(text='Gagal memuat model.')
+            self.set_status('Gagal memuat model.')
 
     # --- aksi tombol
     def pick_image(self):
@@ -587,7 +621,7 @@ class App(tb.Window):
         self.lbl_time.config(text='Waktu proses: -')
         self.fill_features(None)
         self.fill_metrics(None)
-        self.status.config(text='Citra dipilih. Klik "Proses".')
+        self.set_status('Citra dipilih. Klik "Proses".')
 
     def pick_gt(self):
         if not self.img_path:
@@ -603,7 +637,7 @@ class App(tb.Window):
         self.gt_path = p
         self.show_panel(4, gt_im)
         self._set_gt_visible(True)
-        self.status.config(text='Ground truth dipilih: metrik akan dihitung saat diproses.')
+        self.set_status('Ground truth dipilih: metrik akan dihitung saat diproses.')
 
     def run(self):
         if self._running or not self.img_path or self.bundle is None:
@@ -613,7 +647,7 @@ class App(tb.Window):
         self.btn_gt.config(state='disabled')
         self.btn_run.config(state='disabled')
         self.btn_save.config(state='disabled')
-        self.status.config(text='Memproses... (sekitar 5-10 detik)')
+        self.set_status('Memproses... (sekitar 5-10 detik)')
 
         img_path, bundle, gt_path = self.img_path, self.bundle, self.gt_path
 
@@ -636,7 +670,7 @@ class App(tb.Window):
         self.btn_gt.config(state='normal' if self.img_path else 'disabled')
         self.btn_run.config(state='normal' if self.img_path else 'disabled')
         if kind == 'err':
-            messagebox.showerror('Gagal memproses', str(val)); self.status.config(text='Gagal memproses.')
+            messagebox.showerror('Gagal memproses', str(val)); self.set_status('Gagal memproses.')
         else:
             self.show_result(val)
         self._poll_id = self.after(150, self.poll)
@@ -676,7 +710,7 @@ class App(tb.Window):
             self._apply_chip_style()
             self.lbl_info.config(text=r['alasan'])
             self.btn_save.config(state='disabled')
-            self.status.config(text='Citra ditolak: ' + r['alasan'])
+            self.set_status('Citra ditolak: ' + r['alasan'])
             return
         self.result = r
         self.show_panel(0, to_pil(r['rgb']))
@@ -710,7 +744,7 @@ class App(tb.Window):
         self._apply_chip_style()
         self.lbl_info.config(text='\n'.join(info))
         self.btn_save.config(state='normal')
-        self.status.config(text='Selesai.')
+        self.set_status('Selesai.')
 
     def save(self):
         r = self.result
@@ -734,7 +768,7 @@ class App(tb.Window):
             canvas.paste(im, (k * w, 30)); d.text((k * w + 8, 8), t, fill='black')
         txt = '  '.join(f"{k}={r['feats'][k]:.3f}" for k in ['D', 'W', 'Nb', 'T']) + (f"   |   Prediksi: {r['label']}" if r['label'] else '')
         d.text((8, w + 40), txt, fill='black')
-        canvas.save(p); self.status.config(text=f'Disimpan: {p}')
+        canvas.save(p); self.set_status(f'Disimpan: {p}')
 
 
 if __name__ == '__main__':
